@@ -97,10 +97,31 @@ export const App: React.FC = () => {
     }
   };
 
+  const handleResetProfile = () => {
+    setInputs({
+      netMonthlyIncome: 120000,
+      currentMonthlyEmis: 18000,
+      mandatoryLivingExpenses: 45000,
+      requestedLoanAmount: 1000000,
+      creditTier: '750+',
+      tenureMonths: 48,
+    });
+    setCurrentStep(1);
+    setCurrentView('wizard');
+    showToast('Reset financial profile to defaults');
+  };
+
   return (
     <div className="w-full max-w-[520px] min-h-screen flex flex-col relative bg-surface shadow-2xl mx-auto border-x border-surface-container/50">
-      {/* Fixed Top Header */}
-      <Header />
+      {/* Fixed Top Header with Responsive Mobile Navigation Menu */}
+      <Header
+        onNavigateStep={(step) => {
+          setCurrentStep(step);
+          setCurrentView('wizard');
+        }}
+        onViewChange={handleViewChange}
+        onReset={handleResetProfile}
+      />
 
       {/* Floating Live Toast Alert */}
       <ToastNotification message={toastMessage} />
